@@ -26,17 +26,19 @@ jobs:
             echo "Invalid or empty tunnel URL, skip"
             exit 0
           fi
-          if grep -q "$URL" pages/config.js; then
+          if grep -q "$URL" pages/config.js && grep -q "$URL" config.js; then
             echo "Tunnel URL unchanged"
             exit 0
           fi
           printf 'window.__YUDIAN_CONFIG__ = {\n  apiBase: "%s/functions/v1/app"\n};\n' "$URL" > pages/config.js
+          cp pages/config.js config.js
+          sed -i "s|/config.js[^\"]*|/config.js?v=$(date +%s)|g" index.html 404.html
           echo "changed=1" >> "$GITHUB_OUTPUT"
       - name: Commit updated tunnel URL
         if: steps.check.outputs.changed == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pages/config.js
+          git add pages/config.js config.js index.html 404.html
           git commit -m "Auto-sync HTTPS API tunnel URL"
           git push
