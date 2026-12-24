@@ -2,10 +2,6 @@ name: Publish site from ECS bundle
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'pages/**'
-      - '.github/workflows/publish.yml'
 
 permissions:
   contents: write
