@@ -1,0 +1,42 @@
+name: Publish site from ECS bundle
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pages/**'
+      - '.github/workflows/publish.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download site bundle from ECS
+        run: |
+          curl -fsSL --connect-timeout 20 --retry 4 --retry-delay 5 -m 180 "http://39.106.58.141:8080/__site_bundle.tar.gz" -o /tmp/site-bundle.tar.gz
+          mkdir -p /tmp/site
+          tar -xzf /tmp/site-bundle.tar.gz -C /tmp/site
+          test -f /tmp/site/index.html
+      - name: Sync site files to repo root
+        run: |
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='pages' --exclude='README.md' /tmp/site/ ./
+          cp -f pages/config.js config.js
+          if [ -f pages/CNAME ]; then cp -f pages/CNAME CNAME; fi
+          touch .nojekyll
+          cp -f index.html 404.html
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No site changes to publish"
+          else
+            git commit -m "Publish site from ECS bundle [skip ci]"
+            git push
+          fi
