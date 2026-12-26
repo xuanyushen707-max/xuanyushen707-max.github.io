@@ -1,0 +1,11 @@
+{
+  "name": "SignForge 3D",
+  "version": "1.11.0",
+  "released": "2026-12-26",
+  "notes": "新增广告行业尖脊字（尖鼓字）：笔画正面从轮廓边缘向中心线隆起成尖脊，发光字透光面板与立体字正面均可启用，外轮廓不变、自下而上收窄无需支撑即可打印；新增服务器令牌验证（有效期 5 天，验证通过后 5 天内可离线使用，到期后需重新连接服务器验证）；保留一键自动更新、S 形柔弧 / 圆弧 / 直线斜切倒角、本地字库与尖角开关弹回修复。",
+  "download_url": "https://github.com/xuanyushen707-max/SignForge3D/releases/download/v1.11.0/SignForge3D-v1.11.0-win64.zip",
+  "release_page": "https://github.com/xuanyushen707-max/SignForge3D/releases/tag/v1.11.0",
+  "repo": "https://github.com/xuanyushen707-max/SignForge3D",
+  "size_bytes": 117741469,
+  "sha256": "49dc0854ff647bae5842665c0942142f2b021a82b3e3c815fc18671136a27206"
+}
