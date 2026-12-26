@@ -1,11 +1,14 @@
 {
   "name": "SignForge 3D",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "released": "2026-12-26",
-  "notes": "新增广告行业尖脊字（尖鼓字）：笔画正面从轮廓边缘向中心线隆起成尖脊，发光字透光面板与立体字正面均可启用，外轮廓不变、自下而上收窄无需支撑即可打印；新增服务器令牌验证（有效期 5 天，验证通过后 5 天内可离线使用，到期后需重新连接服务器验证）；保留一键自动更新、S 形柔弧 / 圆弧 / 直线斜切倒角、本地字库与尖角开关弹回修复。",
-  "download_url": "https://github.com/xuanyushen707-max/SignForge3D/releases/download/v1.11.0/SignForge3D-v1.11.0-win64.zip",
-  "release_page": "https://github.com/xuanyushen707-max/SignForge3D/releases/tag/v1.11.0",
-  "repo": "https://github.com/xuanyushen707-max/SignForge3D",
-  "size_bytes": 117741469,
-  "sha256": "49dc0854ff647bae5842665c0942142f2b021a82b3e3c815fc18671136a27206"
+  "notes": "改为标准 Windows 安装包：下载 SignForge3D-Setup-v1.11.1.exe 双击安装，自动创建开始菜单与桌面快捷方式，并带卸载程序；同时保留绿色免安装 ZIP（软件内一键更新使用）。包含广告行业尖脊字（尖鼓字，正面起脊）、服务器令牌验证（5 天有效期）与倒角 / 自动更新等全部功能。",
+  "download_url": "https://github.com/xuanyushen707-max/SignForge3D/releases/download/v1.11.1/SignForge3D-v1.11.1-win64.zip",
+  "size_bytes": 117741019,
+  "sha256": "e32d87e089785add196a1aab751828a9427a060a1ee3eb116443084b8aad9a14",
+  "installer_url": "https://github.com/xuanyushen707-max/SignForge3D/releases/download/v1.11.1/SignForge3D-Setup-v1.11.1.exe",
+  "installer_size_bytes": 83367979,
+  "installer_sha256": "ff0f18adc43178a4405a6eb22c83b9dfeb2d2cfa9820c38551441161e26c9090",
+  "release_page": "https://github.com/xuanyushen707-max/SignForge3D/releases/tag/v1.11.1",
+  "repo": "https://github.com/xuanyushen707-max/SignForge3D"
 }
