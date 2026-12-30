@@ -1,3 +1,3 @@
 window.__YUDIAN_CONFIG__ = {
-  apiBase: "https://gzp0xl-ip-39-106-58-141-free.tunnelmole.net/functions/v1/app"
+  apiBase: "https://bdg8ht-ip-39-106-58-141-free.tunnelmole.net/functions/v1/app"
 };
